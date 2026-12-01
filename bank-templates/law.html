@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>법 과목 유형별 문제은행</title>
+<style>
+:root{color-scheme:light;--ink:#162e38;--accent:#1f6558;--line:#bbc9c5;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f1;color:var(--ink);font:16px/1.54 "Source Sans 3","Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(960px,calc(100% - 32px));margin:32px auto 60px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4.5vw,38px);letter-spacing:-.055em}h2{font-size:24px;letter-spacing:-.035em}p{margin-top:6px}.muted,small{color:#425a60}.panel,.item,#solution{background:var(--paper);border:1px solid #c9d2cc;border-radius:10px;padding:22px;margin:14px 0}
+.fields,.actions,.itemline,.solve{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.fields{align-items:flex-end}.field{display:grid;gap:4px;min-width:0}.field label{font-size:.84rem;font-weight:700}.field:nth-child(2){flex:1 1 240px}
+button,select,input{font:inherit}select,input[type=number],button{border-radius:5px;border:1px solid var(--line);background:white;color:var(--ink);padding:8px 12px;min-height:44px}select{max-width:100%}input[type=number]{width:85px}button{cursor:pointer;font-weight:600}button.primary{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #af6030;outline-offset:2px}
+#available{margin-top:8px;font-size:.88rem}.actions{margin-top:13px}.sheettitle{margin-top:28px}.itemline{justify-content:space-between;align-items:baseline}.itemline h3{font-size:1.13rem}.itemline small{font-size:.88rem}.image{display:block;width:100%;height:auto;margin:14px 0}.solve{border:0;border-top:1px solid #dde4df;padding:10px 0 0;margin:0;min-width:0}.solve legend{float:left;font-size:.86rem;margin-right:8px;padding-top:8px;color:#425a60}.solve label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:4px;min-height:36px;padding:0 4px}.solve input{accent-color:var(--accent)}.write{display:none}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:left;border-bottom:1px solid #d2dcd8;padding:6px}#score{font-weight:700}
+[hidden]{display:none!important}.printcontext{display:none}
+@media(max-width:560px){main{width:calc(100% - 18px);margin:16px auto}.panel,.item,#solution{padding:12px}.itemline{gap:3px}.itemline small{font-size:.78rem}.image{margin:9px 0}.fields{align-items:stretch}.field:nth-child(2){flex-basis:100%;order:1}.fields button{align-self:flex-end;order:2}.fields{gap:9px}.actions button{font-size:.9rem}.solve{gap:3px}}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+ body,main{margin:0;width:auto;color:#151b1c;background:white}.controls,.actions,.solve,.screen,.intro,#result{display:none!important}.sheettitle{margin:0 0 4mm}.printcontext{display:block;font-size:10pt}.sheettitle h2,#solution h2{font-size:17pt}.item{border:0;border-top:1px solid #a4b6b2;border-radius:0;margin:0 0 4mm;padding:3mm 0 0;break-inside:avoid}.itemline h3{font-size:11pt}.itemline small{font-size:9pt}.image{width:100%;max-height:200mm;object-fit:contain;object-position:left top;margin:2mm 0}.write{display:block;font-size:9pt;margin:0}.sheettitle{break-after:avoid}#solution{display:none!important}
+ body.print-key #solution{display:block!important;border:0;padding:0;margin:0}body.print-key .sheettitle,body.print-key #paper{display:none!important}body.print-key #solution td:last-child,body.print-key #solution th:last-child{display:none}tr{break-inside:avoid}
+}
+
+.field:nth-child(2){flex:initial}.field{flex:0 1 auto}.field.wide{flex:1 1 240px}
+.check{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:.92rem}.check input{accent-color:var(--accent)}
+.source{font-size:.82rem;color:var(--accent)}.ref{display:flex;align-items:baseline;gap:10px}
+@media print{.source,.controls{display:none!important}.image{width:auto;max-width:100%;max-height:206mm}}
+@media(max-width:560px){.field:nth-child(2){order:0}.field.wide{flex-basis:100%}.fields button{order:0}.field select{width:100%}}
+.topic-note{display:block;font-size:.84em;color:#425a60}.edition{font-size:.88rem}.ref{flex-wrap:wrap}.image{max-width:100%}.sheettitle h2{overflow-wrap:anywhere}@media(max-width:560px){.field{max-width:100%}.field select{min-width:0}.ref{gap:.4rem}#solution td{overflow-wrap:anywhere}}
+.enlarge{color:var(--accent);background:transparent;border:0;text-decoration:underline;font-size:.82rem;font-weight:400;min-height:32px;padding:3px}
+.image{cursor:zoom-in}#zoom{width:max-content;max-width:96vw;max-height:94vh;border:1px solid var(--line);border-radius:10px;padding:0}
+#zoom::backdrop{background:rgba(18,37,43,.56)}.zoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px}
+#zoom-scroll{max-height:calc(92vh - 64px);overflow:auto;border-top:1px solid var(--line)}#zoom-image{display:block;max-width:none}
+@media print{.enlarge,#zoom{display:none!important}}
+#notebook summary{cursor:pointer}#notebook>summary{font-size:1.12rem}#notebook-count{margin-inline-start:.5em;color:var(--accent);font-size:.9rem}
+.notebook-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+#notebook-hint,.backup p,.attempts{font-size:.9rem}#review-list{padding:0;list-style:none;margin:10px 0}
+#review-list>li{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+#review-list details{flex:1;min-width:0}#review-list summary{overflow-wrap:anywhere}#review-list button{flex-shrink:0}
+.attempts{padding-inline-start:1.5em}.attempts li{padding:3px 0}
+.backup{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.backup summary{color:var(--accent);font-weight:600}
+#storage-warning{background:#fff3d3;color:#573b0d;border-radius:6px;padding:10px}
+.study-fields{display:grid;grid-template-columns:minmax(135px,180px) minmax(0,1fr);gap:12px;margin-top:12px}
+.study-fields label{display:grid;align-content:start;gap:4px;font-size:.88rem;font-weight:600}.study-fields select,.study-fields textarea{font:inherit;font-weight:400;width:100%}
+.study-fields textarea{min-height:48px;resize:vertical;padding:8px 12px;border:1px solid var(--line);border-radius:5px}
+.saved-memo{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f1;color:var(--ink);padding:6px 10px;border-left:3px solid var(--line)}
+.previous-memos{margin-top:12px}.previous-memos summary{color:var(--accent);cursor:pointer}.previous-memos small{display:block;margin-top:.6rem}
+#solution .edit-attempt,#review-list .edit-attempt{display:block;min-height:32px;padding:2px 5px;margin-top:4px;border:0;background:transparent;color:var(--accent);text-decoration:underline;font-size:.84rem}
+#edit-dialog{width:min(520px,94vw);padding:18px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+#edit-dialog::backdrop{background:rgba(18,37,43,.56)}#edit-dialog .study-fields{grid-template-columns:1fr}
+@media(max-width:560px){.study-fields{grid-template-columns:1fr}.edit-attempt{white-space:normal}}
+@media print{#edit-dialog{display:none!important}}
+@media screen and (pointer:coarse){
+  .solve label,.enlarge,.intro>a,#solution .edit-attempt,#review-list .edit-attempt{min-height:44px}
+  .intro>a{display:inline-flex;align-items:center}
+  .study-fields select,.study-fields textarea{font-size:16px}
+  .notebook-toolbar .field{max-width:100%}
+}
+</style><link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../icon-180.png">
+<meta name="theme-color" content="#215b4f">
+<script defer src="../../../../pwa.js"></script>
+<script src="../../../../bank-history.js"></script>
+</head>
+<body><main>
+<header class="intro"><a class="source screen" href="../../../../index.html">← 공부하기</a><h1>법 과목 유형별 문제은행</h1><p class="muted" id="summary">변리사 1차 기출</p><p class="muted edition">채점은 시험 시행 당시 정답을 기준으로 합니다. 2000년은 정답의 최종 여부가 확인되지 않았고, 2002년은 가답안입니다.</p></header>
+<details id="notebook" class="panel screen">
+  <summary><strong>오답노트</strong> <span id="notebook-count">복습할 문제 0개</span></summary>
+  <div class="notebook-toolbar">
+    <div class="field"><label for="review-status">풀이 기록</label><select id="review-status">
+      <option value="due">복습할 문제 전체</option><option value="wrong">오답</option>
+      <option value="unsure">찍거나 헷갈려서 맞힘</option><option value="sure">확실히 맞힘</option>
+      <option value="memo">메모 있는 문제</option><option value="done">복습 완료</option><option value="all">전체 풀이 기록</option>
+    </select></div>
+    <div class="field"><label for="review-subject">과목</label><select id="review-subject"></select></div>
+    <button type="button" id="review-start" class="primary">오답 다시 풀기</button>
+  </div>
+  <p class="muted" id="notebook-hint"></p>
+  <ul id="review-list"></ul><button type="button" id="review-more" hidden>더 보기</button>
+  <details class="backup"><summary>기록 백업 · 불러오기</summary>
+    <p class="muted">채점한 기록은 이 브라우저에 저장됩니다. 파일을 옮기거나 다른 브라우저에서 풀 때는 백업을 불러오세요.</p>
+    <div class="actions"><button type="button" id="backup-export">백업 저장</button><button type="button" id="backup-import">백업 불러오기</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div><p id="backup-result" role="status"></p>
+  </details>
+</details>
+<p id="storage-warning" class="screen" role="status" hidden></p>
+<form class="panel controls" id="config">
+<div class="fields">
+<div class="field"><label for="year">출제 연도</label><select id="year"></select></div>
+<div class="field"><label for="subject">과목</label><select id="subject"></select></div>
+<div class="field wide"><label for="topic">출제유형</label><select id="topic"></select></div>
+<div class="field"><label for="kind">판단유형</label><select id="kind"></select></div>
+<div class="field"><label for="limit">문항 수</label><input id="limit" type="number" min="1" value="10" required></div>
+<button id="generate" class="primary" type="submit">문제지 만들기</button>
+</div><label class="check"><input type="checkbox" id="reserve"><span>최근 3개년(<span id="recent"></span>)은 실전 연습용으로 남기기</span></label>
+<p class="muted" id="available" aria-live="polite"></p></form><section class="sheettitle"><p id="printcontext" class="printcontext">변리사 1차 법 과목 · 문제지</p><h2 id="name" tabindex="-1"></h2><p class="muted" id="count"></p>
+<div class="actions"><button type="button" id="print-paper">문제지 인쇄 / PDF</button><button type="button" id="grade">채점하기</button><button type="button" id="keybtn" aria-expanded="false" aria-controls="solution">정답표 보기</button></div><p class="screen muted edition">찍었거나 헷갈린 문항은 확신도를 바꿔 주세요. 채점하면 맞힌 문제도 메모와 함께 복습 목록에 남습니다.</p><p id="result" aria-live="polite"></p></section>
+<div id="paper"></div>
+<section id="solution" hidden><p class="printcontext">변리사 1차 법 과목</p><h2 id="keyname"></h2><p class="screen" id="score"></p>
+<table><thead><tr><th>세트 번호</th><th>원문</th><th>정답</th><th>내 답</th></tr></thead><tbody id="answers"></tbody></table>
+<div class="actions"><button type="button" id="open-notebook">오답노트 열기</button><button id="print-key" type="button">정답표 인쇄 / PDF</button></div></section>
+<noscript>문제지를 구성하려면 이 파일을 자바스크립트가 켜진 브라우저에서 여세요.</noscript><dialog id="edit-dialog" aria-labelledby="edit-title"><form id="edit-form">
+<h2 id="edit-title">풀이 기록 수정</h2><p class="muted" id="edit-question"></p><div id="edit-fields"></div>
+<div class="actions"><button class="primary" type="submit">저장</button><button id="edit-cancel" type="button">취소</button></div></form></dialog>
+<dialog id="zoom" aria-labelledby="zoom-title"><form method="dialog" class="zoom-head"><strong id="zoom-title"></strong><button autofocus>닫기</button></form><div id="zoom-scroll"><img id="zoom-image" alt=""></div></dialog></main>
+<script id="data" type="application/json">__BANK_JSON__</script>
+<script>
+const {questions, years} = JSON.parse(document.getElementById('data').textContent);
+// A saved subject still uses the entire bank to validate and merge notebook backups.
+const requestedSubject = new URLSearchParams(location.search).get('subject');
+const studySubject = questions.some(q => q.subject === requestedSubject) ? requestedSubject : '';
+const get = id => document.getElementById(id);
+const year = get('year'), subject = get('subject'), topic = get('topic'), kind = get('kind');
+const reserve = get('reserve'), limit = get('limit'), paper = get('paper'), solution = get('solution');
+const yearNumbers = Object.keys(years).map(Number).sort((a, b) => a - b);
+const recent = yearNumbers.slice(-3);
+const circles = ['', '①', '②', '③', '④', '⑤'];
+// law_type_catalog.xlsx의 ‘과목별 출제유형’과 ‘판단유형과 응답형식’ 시트 순서.
+const topicCatalog = {
+  "민법": {
+    "총칙": [
+      "민법의 법원(法源)과 권리행사의 한계",
+      "권리능력·행위능력과 후견",
+      "부재자의 재산관리와 실종",
+      "법인·비법인사단의 권리와 책임",
+      "물건의 독립성과 종물·과실의 귀속",
+      "법률행위의 해석과 유효성",
+      "의사표시의 하자와 도달",
+      "대리행위의 귀속과 상대방 보호",
+      "무효·취소 및 추인의 효과",
+      "조건·기한과 기간 계산",
+      "소멸시효와 제척기간의 적용",
+      "주소·거소·가주소의 구별"
+    ],
+    "물권": [
+      "물권의 종류·효력과 소멸",
+      "부동산물권의 변동과 등기",
+      "명의신탁의 효력과 반환",
+      "동산물권의 이전과 선의취득",
+      "점유의 보호와 회복",
+      "소유권의 취득·범위와 이웃 토지 관계",
+      "취득시효의 완성과 대항",
+      "공동소유물의 사용·관리·처분",
+      "지상권·지역권·전세권의 성립과 행사",
+      "유치권의 성립과 대항",
+      "질권의 설정과 실행",
+      "저당권의 효력과 배당·구상",
+      "가등기담보·양도담보의 실행과 청산"
+    ],
+    "채권총론": [
+      "급부의 내용과 이행의무",
+      "채무불이행·수령지체와 이행강제",
+      "손해배상의 범위와 예정액",
+      "채권자대위·취소에 의한 책임재산 보전",
+      "다수당사자의 대외적 책임과 내부 구상",
+      "채권양도·채무인수와 대항요건",
+      "변제·공탁·대위의 효과",
+      "채권의 효력·소멸과 상계",
+      "지시채권·무기명채권의 양도와 증서 제시"
+    ],
+    "채권각론": [
+      "계약 성립·해석과 제3자의 권리",
+      "동시이행·위험부담·계약 해소",
+      "매매·교환·증여와 담보책임",
+      "대차·임대차와 반환·전대",
+      "도급·위임 등 노무제공과 보수",
+      "조합재산과 조합원 관계",
+      "화해의 성립과 효력",
+      "사무관리·부당이득과 반환 범위",
+      "불법행위의 성립과 배상책임자",
+      "고용과 노무 제공·보수의 관계",
+      "여행계약의 해제·해지와 비용",
+      "현상광고와 보수청구권",
+      "임치물의 보관·사용과 반환",
+      "종신정기금의 존속과 지급액"
+    ]
+  },
+  "특허법": {
+    "특허요건과 권리귀속": [
+      "발명의 성립과 특허적격",
+      "신규성·진보성과 특허요건",
+      "공지예외 및 선출원 충돌",
+      "특수 발명의 요건과 기재",
+      "발명자·승계인·직무발명의 귀속"
+    ],
+    "출원·심사": [
+      "절차능력·대리·기일의 준수",
+      "명세서·청구항과 출원 단위",
+      "보정·분할·변경의 허용 범위",
+      "우선권과 기준일 산정",
+      "출원공개와 공개 후 보호",
+      "심사청구·거절·재심사와 출원 종료",
+      "국방상 필요한 발명의 비밀취급과 보상",
+      "출원 서류의 열람·복사와 비밀 보호"
+    ],
+    "권리·실시와 침해": [
+      "권리의 발생·공유·유지 및 소멸",
+      "실시권의 성립과 실시허락",
+      "청구항 해석과 침해 성립",
+      "침해소송과 구제·손해 산정",
+      "벌칙과 형사책임",
+      "특허표시와 특허출원표시",
+      "무권리자 명의 특허권의 이전청구"
+    ],
+    "심판·소송": [
+      "특허취소·무효·정정의 선택과 효과",
+      "권리범위확인심판의 대상과 이익",
+      "심판의 심리·참가와 확정효",
+      "심결취소소송과 재심"
+    ],
+    "국제절차·실용신안·복합": [
+      "국제출원과 조약의 적용",
+      "실용신안과 특허의 구별",
+      "취득부터 구제까지의 복합 판단"
+    ]
+  },
+  "상표법": {
+    "출원·심사": [
+      "출원 주체와 출원서·지정상품",
+      "출원절차·대리·보정·우선권",
+      "심사·공고·이의와 불복",
+      "지정상품별 부분거절",
+      "상표검색 의뢰와 전문기관의 등록"
+    ],
+    "표장·상품과 등록요건": [
+      "상표·상품·상표적 사용의 판별",
+      "특수표장·비전형상표의 구별",
+      "식별력의 유무와 사용에 의한 취득",
+      "표장·상품 유사와 선출원 충돌",
+      "공익상 부등록과 타인 표지 보호",
+      "공존동의에 의한 상표등록"
+    ],
+    "권리와 침해": [
+      "상표권의 유지·이전·담보·사용허락",
+      "효력 제한·선사용·소진과 권리남용",
+      "침해 판단과 민사상 구제",
+      "허위표시와 벌칙",
+      "상표등록료·수수료의 반환",
+      "상표원부의 기재와 등록증 발급"
+    ],
+    "심판·조약·복합": [
+      "등록무효와 취소사유의 구별",
+      "권리범위확인과 심결 불복",
+      "국제등록·마드리드 제도와 조약",
+      "등록·사용·보호의 복합 판단"
+    ]
+  },
+  "디자인보호법": {
+    "보호대상과 등록요건": [
+      "물품·형태와 디자인 성립",
+      "공업상 이용가능성과 부등록사유",
+      "신규성·공지예외와 선출원",
+      "유사 판단과 창작비용이성",
+      "창작자와 등록받을 권리"
+    ],
+    "특유 제도와 출원·심사": [
+      "부분·관련·한 벌·복수디자인의 선택",
+      "출원서·도면과 보정·분할",
+      "대리·기간·등록료와 절차의 계속",
+      "심사·일부심사와 이의신청",
+      "비밀디자인·공개·우선권의 효과",
+      "디자인등록료·수수료의 반환"
+    ],
+    "권리·구제·국제절차": [
+      "디자인권의 귀속·공유와 존속",
+      "보호범위·이용저촉과 실시권",
+      "침해 구제·손해액과 벌칙",
+      "등록무효·권리범위확인과 불복",
+      "헤이그 국제출원과 국내 효과",
+      "등록·보호의 복합 판단",
+      "디자인등록원부·등록증의 기재와 정정",
+      "디자인등록표시의 대상과 방식",
+      "정당한 권리자의 디자인권 이전청구"
+    ]
+  },
+  "산업재산권 공통": {
+    "법률 간 비교와 조약": [
+      "출원·등록·공고 제도의 법률별 비교",
+      "산업재산권 전반의 국제조약"
+    ]
+  }
+};
+const subjects = Object.keys(topicCatalog);
+const judgmentOrder = [
+  "법리·규정 판단",
+  "사례 적용",
+  "절차·기간 판단",
+  "판례 판단",
+  "사례 적용·기간 판단",
+  "제도 비교",
+  "사례 적용·금액 산정",
+  "금액·수치 산정"
+];
+const format = n => n.toLocaleString('ko-KR');
+const submittedAnswers = new Map();
+let current = [], title = '', graded = false;
+
+function inCatalogOrder(values, order) {
+  const remaining = new Set(values);
+  const listed = order.filter(value => remaining.delete(value));
+  return [...listed, ...remaining];
+}
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function option(parent, text, value) {
+  const node = element('option', text);
+  node.value = value;
+  parent.append(node);
+}
+function sourceLink(label, path, tooltip) {
+  const node = element('a', label, 'source');
+  node.href = path;
+  node.target = '_blank';
+  node.rel = 'noopener';
+  if (tooltip) node.title = tooltip;
+  return node;
+}
+function reference(q) {
+  const exam = years[q.year];
+  return q.year + '년 ' + exam.papers[q.paper].name + ' ' + exam.form + ' ' + q.n + '번';
+}
+function filtered() {
+  return questions.filter(q => (!studySubject || q.subject === studySubject) &&
+    (!year.value || q.year === Number(year.value)) &&
+    (!reserve.checked || !recent.includes(q.year)) &&
+    (!subject.value || q.subject === subject.value) &&
+    (!topic.value || q.subject + '/' + q.type === topic.value) &&
+    (!kind.value || q.kind === kind.value)
+  );
+}
+function updateRange() {
+  const pool = filtered();
+  limit.max = pool.length || 1;
+  if (pool.length && Number(limit.value) > pool.length) limit.value = pool.length;
+  get('generate').disabled = !pool.length;
+  get('available').textContent = pool.length
+    ? '선택 가능 ' + format(pool.length) + '문항 · ' + new Set(pool.map(q => q.year)).size + '개년. 만들 때마다 중복 없이 무작위로 뽑습니다.'
+    : '해당 조건의 문항이 없습니다. 연도나 출제유형을 바꿔 주세요.';
+}
+function setTopics() {
+  topic.replaceChildren();
+  option(topic, '전체 출제유형', '');
+  for (const name of subjects) {
+    if (subject.value && subject.value !== name) continue;
+    const areas = new Map();
+    for (const q of questions.filter(q => q.subject === name)) {
+      if (!areas.has(q.area)) areas.set(q.area, new Set());
+      areas.get(q.area).add(q.type);
+    }
+    const catalog = topicCatalog[name];
+    for (const area of inCatalogOrder(areas.keys(), Object.keys(catalog))) {
+      const group = element('optgroup');
+      group.label = name + ' · ' + area;
+      for (const type of inCatalogOrder(areas.get(area), catalog[area] || [])) {
+        option(group, type, name + '/' + type);
+      }
+      topic.append(group);
+    }
+  }
+  updateRange();
+}
+function card(q, index, review) {
+  const item = element('article', undefined, 'item');
+  item.dataset.id = q.id;
+  const heading = element('div', undefined, 'itemline');
+  const ref = element('div', undefined, 'ref');
+  const origin = years[q.year].papers[q.paper];
+  const isZip = Boolean(origin.member);
+  const pageLink = origin.path + (origin.path.endsWith('.pdf') && q.page ? '#page=' + q.page : '');
+  ref.append(element('small', reference(q)), sourceLink(isZip ? '시험지 ZIP' : '시험지 원본', pageLink, origin.member));
+  const enlarge = element('button', '확대', 'enlarge');
+  enlarge.type = 'button';
+  enlarge.setAttribute('aria-label', '문항 ' + (index + 1) + ' 원본 크기로 확대');
+  ref.append(enlarge);
+  heading.append(element('h3', '문항 ' + (index + 1) + ' · ' + q.subject), ref);
+  const image = element('img', undefined, 'image');
+  image.loading = index < 3 ? 'eager' : 'lazy';
+  image.src = q.imagePath || 'data:image/webp;base64,' + q.img;
+  [image.width, image.height] = q.wh;
+  image.alt = reference(q) + ' 문제와 선택지';
+  function showImage() {
+    get('zoom-title').textContent = reference(q);
+    get('zoom-image').src = image.src;
+    get('zoom-image').alt = image.alt;
+    get('zoom').showModal();
+    get('zoom-scroll').scrollTo(0, 0);
+  }
+  enlarge.onclick = image.onclick = showImage;
+  const choices = element('fieldset', undefined, 'solve');
+  choices.append(element('legend', '문항 ' + (index + 1) + ' 답'));
+  for (let i = 1; i <= 5; i++) {
+    const input = element('input');
+    input.type = 'radio';
+    input.name = 'q' + index;
+    input.value = i;
+    const label = element('label');
+    input.setAttribute('aria-label', i + '번');
+    label.append(input, document.createTextNode(circles[i]));
+    choices.append(label);
+  }
+  item.append(heading, image, choices);
+  if (review) {
+    const notes = previousMemos(q);
+    if (notes) item.append(notes);
+  }
+  item.append(annotationFields('sure', ''), element('p', '내 답 __________', 'write'));
+  return item;
+}
+function build() {
+  const pool = filtered();
+  if (!pool.length || !limit.reportValidity()) return;
+  const count = Math.min(Number(limit.value), pool.length);
+  for (let i = 0; i < count; i++) {
+    const j = i + Math.floor(Math.random() * (pool.length - i));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const newTitle = [subject.value || '법 과목 종합', topic.value && topic.selectedOptions[0].text, kind.value].filter(Boolean).join(' · ');
+  const range = year.value || (yearNumbers[0] + '~' + (reserve.checked ? recent[0] - 1 : yearNumbers.at(-1)));
+  showSheet(pool.slice(0, count), newTitle, range + '년 기출에서 뽑은 ' + format(count) + '문항');
+}
+function showSheet(items, newTitle, description, review = false) {
+  current = items;
+  title = newTitle;
+  submittedAnswers.clear();
+  get('name').textContent = title;
+  get('count').textContent = description;
+  paper.replaceChildren(...current.map((q, i) => card(q, i, review)));
+  solution.hidden = true;
+  get('keybtn').textContent = '정답표 보기';
+  get('keybtn').setAttribute('aria-expanded', 'false');
+  get('result').textContent = '';
+  get('answers').replaceChildren();
+  graded = false;
+}
+function selected(index) {
+  return Number(paper.children[index].querySelector('input:checked')?.value) || 0;
+}
+function fillKeys() {
+  let hits = 0;
+  const notes = new Set();
+  const rows = current.map((q, i) => {
+    const picked = selected(i);
+    const ok = q.ans.includes(picked);
+    if (ok) hits++;
+    const exam = years[q.year];
+    const ref = element('td', reference(q));
+    ref.append(element('small', q.type, 'topic-note'), sourceLink('정답 원본', exam.key));
+    const answer = element('td', q.ans.length === 5 ? '전원 정답' : q.ans.map(n => circles[n]).join(' 또는 '));
+    if (exam.version !== '최종정답') {
+      answer.append(element('small', exam.version, 'topic-note'));
+      notes.add(q.year + '년 ' + exam.version);
+    }
+    const row = element('tr');
+    const myCell = element('td', picked ? circles[picked] : '미응답');
+    const attempt = currentAttempt(q);
+    if (graded && attempt) {
+      myCell.append(element('small', resultNames[resultOf(ok, attempt.confidence)], 'topic-note'), editButton(attempt));
+    }
+    row.append(element('td', i + 1), ref, answer, myCell);
+    return row;
+  });
+  get('answers').replaceChildren(...rows);
+  get('keyname').textContent = title + ' · 정답표';
+  const score = graded ? '채점 결과 ' + hits + ' / ' + current.length + '문항' : '시험 시행 당시 정답 기준';
+  get('score').textContent = [score, ...[...notes].sort()].join(' · ');
+}
+function reveal(open) {
+  solution.hidden = !open;
+  get('keybtn').setAttribute('aria-expanded', String(open));
+  get('keybtn').textContent = open ? '정답표 닫기' : '정답표 보기';
+  if (open) {
+    fillKeys();
+    solution.scrollIntoView({block: 'start'});
+  }
+}
+option(year, '전체 연도', '');
+for (const y of [...yearNumbers].reverse()) option(year, y + '년', y);
+option(subject, '전체 과목', '');
+for (const s of subjects) option(subject, s, s);
+option(kind, '전체 판단유형', '');
+for (const k of inCatalogOrder(questions.map(q => q.kind), judgmentOrder)) option(kind, k, k);
+get('recent').textContent = recent[0] + '~' + recent.at(-1) + '년';
+get('summary').textContent = '변리사 1차 기출 ' + format(questions.length) + '문항 · ' + yearNumbers[0] + '~' + yearNumbers.at(-1) + '년';
+subject.onchange = setTopics;
+topic.onchange = kind.onchange = updateRange;
+year.onchange = () => {
+  if (recent.includes(Number(year.value))) reserve.checked = false;
+  updateRange();
+};
+reserve.onchange = () => {
+  if (reserve.checked && recent.includes(Number(year.value))) year.value = '';
+  updateRange();
+};
+get('config').onsubmit = event => { event.preventDefault(); build(); };
+get('grade').onclick = async () => {
+  const missing = current.findIndex((q, i) => !selected(i));
+  if (missing >= 0) {
+    get('result').textContent = '문항 ' + (missing + 1) + '의 답을 선택하세요.';
+    paper.children[missing].querySelector('input').focus();
+    return;
+  }
+  graded = true;
+  const gradeResult = recordGrade();
+  reveal(true);
+  get('result').textContent = await gradeResult;
+};
+paper.onchange = event => {
+  if (event.target.closest('.study-fields')) {
+    const card = event.target.closest('article');
+    const q = bankById.get(card.dataset.id);
+    const attempt = currentAttempt(q);
+    if (attempt && Number(card.querySelector('input:checked')?.value) === attempt.choice) {
+      const field = event.target.matches('.memo') ? 'memo' : 'confidence';
+      const edit = annotationEdit(attempt, {[field]: event.target.value});
+      if (edit) storeBatches([edit]);
+      submittedAnswers.get(q.id)[field] = event.target.value;
+      if (!solution.hidden) fillKeys();
+    }
+    return;
+  }
+  graded = false;
+  get('result').textContent = '';
+  if (!solution.hidden) fillKeys();
+};
+get('keybtn').onclick = () => reveal(solution.hidden);
+get('print-paper').onclick = async () => {
+  const pages = [...paper.querySelectorAll('img')];
+  for (const image of pages) image.loading = 'eager';
+  await Promise.all(pages.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+    img.addEventListener('load', resolve, {once: true});
+    img.addEventListener('error', resolve, {once: true});
+  })));
+  document.body.classList.remove('print-key');
+  window.print();
+};
+get('print-key').onclick = () => { fillKeys(); document.body.classList.add('print-key'); window.print(); };
+window.addEventListener('afterprint', () => document.body.classList.remove('print-key'));
+const historyPrefix = 'repatent.law.notebook.v1.';
+const bankById = new Map(questions.map(q => [q.id, q]));
+const batches = new Map();
+const pendingBatches = new Map();
+const dateFormat = new Intl.DateTimeFormat('ko-KR', {dateStyle: 'medium', timeStyle: 'short'});
+const pageSize = 20;
+let listLimit = pageSize;
+let questionHistory = new Map();
+let storageIssue = '';
+
+const resultNames = {sure: '확실히 맞힘', unsure: '찍거나 헷갈려서 맞힘', wrong: '오답', unmarked: '정답 · 확신도 미기록'};
+const attemptsById = new Map();
+let editingAttempt;
+
+function resultOf(correct, confidence) {
+  return correct ? confidence || 'unmarked' : 'wrong';
+}
+function needsReview(attempt) {
+  return !attempt.correct || attempt.confidence === 'unsure';
+}
+function annotationFields(confidence, memo) {
+  const fields = element('div', undefined, 'study-fields screen');
+  const confidenceLabel = element('label', '풀이 확신도');
+  const select = element('select', undefined, 'confidence');
+  if (!confidence) option(select, '이전 기록 · 미표시', '');
+  option(select, '지문까지 확실', 'sure');
+  option(select, '찍었거나 헷갈림', 'unsure');
+  select.value = confidence;
+  confidenceLabel.append(select);
+  const memoLabel = element('label', '풀이 메모 (선택)');
+  const textarea = element('textarea', undefined, 'memo');
+  textarea.rows = 2;
+  textarea.placeholder = '예: ③에서 기간을 세는 기준이 헷갈렸다.';
+  textarea.value = memo;
+  memoLabel.append(textarea);
+  fields.append(confidenceLabel, memoLabel);
+  return fields;
+}
+function readFields(parent) {
+  return {confidence: parent.querySelector('.confidence').value, memo: parent.querySelector('.memo').value};
+}
+function memoText(text) {
+  return element('p', text, 'saved-memo');
+}
+function previousMemos(q) {
+  const attempts = questionHistory.get(q.id)?.tries.filter(t => t.memo) || [];
+  if (!attempts.length) return null;
+  const details = element('details', undefined, 'previous-memos screen');
+  details.append(element('summary', '지난 풀이 메모 ' + attempts.length + '개'));
+  for (const t of [...attempts].reverse()) {
+    details.append(element('small', dateFormat.format(t.time)), memoText(t.memo));
+  }
+  return details;
+}
+function currentAttempt(q) {
+  return attemptsById.get(submittedAnswers.get(q.id)?.batch + '/' + q.id);
+}
+function annotationEdit(attempt, changes) {
+  const patch = {};
+  for (const [field, value] of Object.entries(changes)) {
+    if (value !== attempt[field]) patch[field] = value;
+  }
+  if (!Object.keys(patch).length) return;
+  return {id: newId(), time: Math.max(Date.now(), attempt.updated + 1), target: attempt.batch, question: attempt.question, changes: patch};
+}
+function changedFields(before, after) {
+  return Object.fromEntries(Object.entries(after).filter(([field, value]) => before[field] !== value));
+
+}
+function editButton(attempt) {
+  const button = element('button', '확신도·메모 수정', 'edit-attempt screen');
+  button.type = 'button';
+  button.onclick = () => {
+    editingAttempt = attempt;
+    get('edit-question').textContent = reference(bankById.get(attempt.question)) + ' · ' + dateFormat.format(attempt.time);
+    get('edit-fields').replaceChildren(annotationFields(attempt.confidence, attempt.memo));
+    get('edit-dialog').showModal();
+  };
+  return button;
+}
+function saveEditor(event) {
+  event.preventDefault();
+  const original = editingAttempt;
+  const latest = attemptsById.get(original.batch + '/' + original.question);
+  if (!latest) {
+    get('edit-dialog').close();
+    return;
+  }
+  const fields = readFields(get('edit-fields'));
+  const changes = changedFields(original, fields);
+  const edit = annotationEdit(latest, changes);
+  if (edit) storeBatches([edit]);
+  const submitted = submittedAnswers.get(original.question);
+  if (submitted?.batch === original.batch) {
+    const index = current.findIndex(q => q.id === original.question);
+    if (selected(index) === latest.choice) {
+      const updated = currentAttempt(current[index]);
+      paper.children[index].querySelector('.confidence').value = updated.confidence;
+      paper.children[index].querySelector('.memo').value = updated.memo;
+      Object.assign(submitted, {confidence: updated.confidence, memo: updated.memo});
+    }
+  }
+  get('edit-dialog').close();
+  if (get('notebook').open) {
+    const row = get('review-list').querySelector('[data-question="' + original.question + '"] details');
+    if (row) row.open = true;
+  }
+  if (!solution.hidden) fillKeys();
+}
+
+function newId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+const notebookStore = BankHistory.notebook('law', batches, pendingBatches, issue => {
+  storageIssue = issue;
+  indexHistory();
+});
+function loadHistory() { return notebookStore.load(); }
+function storeBatches(additions) { return notebookStore.save(additions); }
+async function recordGrade() {
+  const answers = [], events = [];
+  current.forEach((q, index) => {
+    const choice = selected(index);
+    const fields = readFields(paper.children[index]);
+    const attempt = currentAttempt(q);
+    if (attempt?.choice !== choice) {
+      answers.push({question: q.id, choice, key: q.ans, ...fields});
+    } else {
+      const submitted = submittedAnswers.get(q.id);
+      const edit = annotationEdit(attempt, changedFields(submitted, fields));
+      if (edit) events.push(edit);
+      Object.assign(submitted, fields);
+    }
+  });
+  if (answers.length) {
+    const previous = Math.max(0, ...answers.map(answer => questionHistory.get(answer.question)?.latest.time || 0));
+    const time = Math.max(Date.now(), previous + 1);
+    const batch = {id: newId(), time, answers};
+    events.push(batch);
+    for (const answer of answers) {
+      submittedAnswers.set(answer.question, {batch: batch.id, confidence: answer.confidence, memo: answer.memo});
+    }
+  }
+  if (events.length || pendingBatches.size) await storeBatches(events);
+  return pendingBatches.size ? '채점했습니다. 기록을 보관하려면 오답노트에서 백업을 저장하세요.'
+    : events.length ? '채점했습니다. 풀이 기록을 저장했습니다.' : '이미 기록한 답안입니다.';
+}
+function indexHistory() {
+  questionHistory = new Map();
+  const ordered = [...batches.values()].sort((a, b) => a.time - b.time || a.id.localeCompare(b.id));
+  attemptsById.clear();
+  for (const batch of ordered) {
+    if (batch.target) continue;
+    for (const answer of batch.answers) {
+      if (!bankById.has(answer.question)) continue;
+      const item = questionHistory.get(answer.question) || {q: bankById.get(answer.question), tries: []};
+      const attempt = {...answer, time: batch.time, updated: batch.time, batch: batch.id, correct: answer.key.includes(answer.choice)};
+      attemptsById.set(batch.id + '/' + answer.question, attempt);
+      item.tries.push(attempt);
+      item.latest = attempt;
+      questionHistory.set(answer.question, item);
+    }
+  }
+  // Apply immutable note edits to their original tries, regardless of backup import order.
+  for (const edit of ordered) {
+    if (!edit.target) continue;
+    const attempt = attemptsById.get(edit.target + '/' + edit.question);
+    if (attempt) Object.assign(attempt, edit.changes, {updated: Math.max(attempt.updated, edit.time)});
+  }
+  const due = [...questionHistory.values()].filter(item => needsReview(item.latest)).length;
+  get('notebook-count').textContent = '복습할 문제 ' + format(due) + '개';
+  get('backup-export').disabled = !batches.size;
+  const warning = get('storage-warning');
+  warning.textContent = [storageIssue, pendingBatches.size ? '저장하지 못한 기록이 있습니다. 창을 닫기 전에 오답노트에서 백업을 저장하세요.' : ''].filter(Boolean).join(' ');
+  warning.hidden = !warning.textContent;
+  if (get('notebook').open) renderNotebook();
+}
+function notebookItems() {
+  const subjectName = get('review-subject').value;
+  const status = get('review-status').value;
+  return [...questionHistory.values()].filter(item => {
+    if (studySubject && item.q.subject !== studySubject) return false;
+    if (subjectName && item.q.subject !== subjectName) return false;
+    if (status === 'due') return needsReview(item.latest);
+    if (status === 'done') return !needsReview(item.latest) && item.tries.some(needsReview);
+    if (status === 'memo') return item.tries.some(t => t.memo);
+    return status === 'all' || status === resultOf(item.latest.correct, item.latest.confidence);
+  }).sort((a, b) => b.latest.time - a.latest.time || a.q.id.localeCompare(b.q.id));
+}
+function reviewSheet(items) {
+  if (!items.length) return;
+  get('notebook').open = false;
+  showSheet(items.map(item => item.q), '오답노트 복습', '풀이 기록에서 고른 ' + format(items.length) + '문항', true);
+  get('name').focus();
+}
+function historyRow(item) {
+  const li = element('li');
+  li.dataset.question = item.q.id;
+  const details = element('details');
+  const summary = element('summary');
+  const state = resultNames[resultOf(item.latest.correct, item.latest.confidence)];
+  const memoInfo = item.tries.some(t => t.memo) ? ' · 메모 있음' : '';
+  summary.append(element('strong', item.q.subject + ' · ' + reference(item.q)),
+    element('small', state + ' · ' + item.q.type + ' · ' + format(item.tries.length) + '회 풀이' + memoInfo, 'topic-note'));
+  details.append(summary);
+  details.ontoggle = () => {
+    if (!details.open || details.querySelector('ol')) return;
+    const log = element('ol', undefined, 'attempts');
+    for (const t of [...item.tries].reverse()) {
+      const accepted = t.key.length === 5 ? '전원 정답' : t.key.map(n => circles[n]).join(' 또는 ');
+      const entry = element('li', dateFormat.format(t.time) + ' · 내 답 ' + circles[t.choice] +
+        ' · 정답 ' + accepted + ' · ' + resultNames[resultOf(t.correct, t.confidence)]);
+      if (t.memo) entry.append(memoText(t.memo));
+      entry.append(editButton(t));
+      log.append(entry);
+    }
+    details.append(log);
+  };
+  const retry = element('button', '다시 풀기');
+  retry.type = 'button';
+  retry.setAttribute('aria-label', reference(item.q) + ' 다시 풀기');
+  retry.onclick = () => reviewSheet([item]);
+  li.append(details, retry);
+  return li;
+}
+function renderNotebook() {
+  const items = notebookItems();
+  const status = get('review-status').value;
+  const dueMode = ['due', 'wrong', 'unsure'].includes(status);
+  const start = get('review-start');
+  start.hidden = !dueMode;
+  start.disabled = !items.length;
+  start.textContent = items.length ? Math.min(items.length, 10) + '문항 다시 풀기' : '다시 풀기';
+  const empty = {due: '틀린 문제와 찍거나 헷갈려서 맞힌 문제가 여기에 모입니다.',
+    wrong: '이 조건의 오답이 없습니다.', unsure: '찍었거나 헷갈린다고 표시하고 맞힌 문제가 여기에 모입니다.',
+    sure: '지문까지 확실하다고 표시하고 맞힌 문제가 여기에 모입니다.', memo: '풀이 메모를 남긴 문제가 여기에 모입니다.',
+    done: '다시 풀어 맞힌 문제가 여기에 모입니다.', all: '아직 이 조건의 풀이 기록이 없습니다.'};
+  get('notebook-hint').textContent = items.length
+    ? format(items.length) + '문항 · ' + (dueMode ? '오래된 문제부터 최대 10문항씩 복습할 수 있습니다.' : '문항을 펼치면 풀이별 답과 메모를 볼 수 있습니다.')
+    : empty[status];
+  get('review-list').replaceChildren(...items.slice(0, listLimit).map(historyRow));
+  get('review-more').hidden = items.length <= listLimit;
+}
+function openNotebook() {
+  get('notebook').open = true;
+  get('notebook').querySelector('summary').focus();
+  get('notebook').scrollIntoView({block: 'start'});
+}
+function setupNotebook() {
+  get('edit-form').onsubmit = saveEditor;
+  get('edit-cancel').onclick = () => get('edit-dialog').close();
+  option(get('review-subject'), '전체 과목', '');
+  subjects.forEach(name => option(get('review-subject'), name, name));
+  get('backup-export').disabled = true;
+  const historyReady = loadHistory();
+  get('notebook').ontoggle = () => { if (get('notebook').open) renderNotebook(); };
+  get('open-notebook').onclick = openNotebook;
+  get('review-subject').onchange = get('review-status').onchange = () => { listLimit = pageSize; renderNotebook(); };
+  get('review-more').onclick = () => { listLimit += pageSize; renderNotebook(); };
+  get('review-start').onclick = () => reviewSheet(notebookItems().reverse().slice(0, 10));
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key.startsWith(historyPrefix)) loadHistory();
+  });
+  get('backup-export').onclick = async () => {
+    await historyReady;
+    if (!batches.size) return;
+    const data = {format: 'repatent-law-history', version: 2, batches: [...batches.values()]};
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+    const link = element('a');
+    link.href = url;
+    link.download = '법과목-풀이기록-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+  get('backup-import').onclick = () => get('backup-file').click();
+  get('backup-file').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data?.format !== 'repatent-law-history' || ![1, 2].includes(data.version)) throw new Error();
+      const count = await notebookStore.restore(data.batches);
+      get('backup-result').textContent = count ? '풀이 기록 ' + format(count) + '건을 추가했습니다.' : '추가할 새 기록이 없습니다.';
+    } catch {
+      get('backup-result').textContent = '불러오지 못했습니다. 이 법 과목 문제은행에서 저장한 백업 파일인지 확인하세요.';
+    } finally {
+      event.target.value = '';
+    }
+  };
+}
+
+setupNotebook();
+setTopics();
+if (studySubject) {
+  subject.value = studySubject;
+  subject.disabled = true;
+  get('review-subject').value = studySubject;
+  get('review-subject').disabled = true;
+  setTopics();
+}
+build();
+
+
+
+</script></body></html>

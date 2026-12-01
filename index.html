@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko" data-local-only>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>변리사 1차 공부하기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192e2b;
+      --muted: #52645e;
+      --line: #cbd2c9;
+      --green: #215b4f;
+      font-family: "Source Sans 3", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f5f5ef; line-height: 1.55; word-break: keep-all; }
+    main { width: min(960px, calc(100% - 40px)); margin: clamp(32px, 6vw, 76px) auto; }
+    h1, h2, p, ul { margin: 0; }
+    h1 { margin-bottom: 24px; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.06em; line-height: 1.2; }
+    h2 { font-size: 1.3rem; letter-spacing: -.035em; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #a14d1c; outline-offset: 4px; }
+    .banks, .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .bank {
+      display: flex; flex-direction: column; align-items: flex-start;
+      border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px;
+      padding: clamp(20px, 3vw, 32px); background: #fff; --accent: var(--green);
+    }
+    .law { --accent: #76543b; }
+    .external { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; --accent: #405977; }
+    .external .subjects { margin-bottom: 4px; }
+    .external .action { margin: 0; white-space: nowrap; }
+    .bank h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    .subjects { margin: 5px 0 20px; color: var(--muted); }
+    .meta { margin-top: auto; font-size: .9rem; color: var(--muted); }
+    .action { display: inline-flex; align-items: center; gap: 14px; margin-top: 12px; padding: 9px 15px; border-radius: 4px; background: var(--accent); color: white; font-weight: 700; }
+    .bank:hover { border-color: var(--accent); }
+    .bank:hover .action, .resources a:hover .label { text-decoration: underline; text-underline-offset: .2em; }
+    .resources { margin-top: 34px; }
+    .resources h2 { padding-bottom: 9px; border-bottom: 2px solid var(--ink); }
+    ul { padding: 0; list-style: none; }
+    .resources a { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+    .format { font-size: .8rem; color: var(--muted); }
+    @media (max-width: 620px) {
+      main { width: calc(100% - 32px); margin: 28px auto; }
+      .banks, .resources { grid-template-columns: minmax(0, 1fr); }
+      .banks { gap: 12px; }
+      .external { flex-direction: column; align-items: flex-start; }
+      .resources { margin-top: 28px; gap: 24px; }
+      .subjects { margin-bottom: 12px; }
+    }
+  </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="theme-color" content="#215b4f">
+<script defer src="./pwa.js"></script>
+<link rel="stylesheet" href="./offline.css">
+<script defer src="./bank-store.js"></script>
+<script defer src="./bank-panel.js"></script>
+<script defer src="./bank-history.js"></script>
+</head>
+<body>
+  <main>
+    <h1>변리사 1차 공부하기</h1>
+    <section id="bank-manager" aria-labelledby="bank-title">
+  <h2 id="bank-title">문제은행 관리</h2>
+  <p id="bank-installed" aria-live="polite">이 기기의 문제은행을 확인하는 중입니다.</p>
+  <div class="offline-actions">
+    <button type="button" id="bank-import" disabled>문제은행 ZIP 불러오기</button>
+    <input id="bank-file" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+  </div>
+  <p id="bank-guide">파일 앱에 저장한 ZIP을 선택하세요. 가져오기가 끝날 때까지 이 화면을 열어 두세요.</p>
+  <progress id="bank-progress" max="1" value="0" hidden aria-label="ZIP 가져오기 진행률"></progress>
+  <p id="bank-status" role="status"></p>
+  <p id="bank-space"></p>
+  <details>
+    <summary>풀이 기록 백업 및 복원</summary>
+    <div class="offline-actions">
+      <button type="button" id="bank-history-export">풀이 기록 JSON 내보내기</button>
+      <button type="button" id="bank-history-import">풀이 기록 JSON 불러오기</button>
+      <input id="bank-history-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="bank-history-status" role="status"></p>
+  </details>
+</section>
+
+    <nav class="banks" aria-label="기출 문제은행">
+      <a class="bank law" data-bank-code="law" href="law_pilot/practice/worksheet.html">
+        <h2>법 과목</h2>
+        <p class="subjects">민법 · 특허법 · 상표법 · 디자인보호법 · 산업재산권 공통</p>
+        <p class="meta">2000~2026년 기출 · 2,160문항</p>
+        <span class="action">문제 풀기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="bank" data-bank-code="science" href="classification_2027/practice/worksheet.html">
+        <h2>자연과학개론</h2>
+        <p class="subjects">물리학 · 화학 · 생물학 · 지구과학</p>
+        <p class="meta">2000~2026년 기출 · 1,080문항</p>
+        <span class="action">문제 풀기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="bank external" data-bank-code="external" href="classification_2027/practice/external.html">
+        <div>
+          <h2>외부시험 자연과학</h2>
+          <p class="subjects">DEET · MDEET · MEET · PEET</p>
+          <p class="meta">변리사 단원과 연결된 연습 문제 · 2,332문항</p>
+        </div>
+        <span class="action">문제 풀기 <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+    <section id="offline" aria-labelledby="offline-title">
+  <h2 id="offline-title">오프라인 공부</h2>
+  <p class="install-tip">iPhone·iPad에서는 Safari의 <strong>공유 → 홈 화면에 추가</strong>를 누른 뒤, 홈 화면 아이콘으로 열어 과목을 저장하세요.</p>
+  <p>서버에서 원하는 과목의 문제와 이미지를 내려받아 오프라인으로 풀 수 있습니다. 원본 시험지와 분류표까지 저장하려면 위에서 문제은행 ZIP을 불러오세요.</p>
+  <div id="offline-controls" hidden>
+    <label for="offline-subject">저장할 과목</label>
+    <div class="offline-actions">
+      <select id="offline-subject"></select>
+      <button id="offline-save" type="button">이 과목 저장</button>
+    </div>
+    <p id="offline-size"></p>
+  </div>
+  <p id="offline-status" role="status">오프라인 저장 기능을 확인하는 중입니다.</p>
+  <ul id="offline-saved" aria-label="이 기기에 저장한 과목"></ul>
+</section>
+
+    <div class="resources">
+      <section aria-labelledby="catalogs">
+        <h2 id="catalogs">분류표</h2>
+        <ul>
+          <li><a href="law_pilot/law_type_catalog.xlsx"><span class="label">법 과목 출제유형표</span><span class="format">XLSX</span></a></li>
+          <li><a href="classification_2027/question_index.xlsx"><span class="label">자연과학 단원별 문항 분류표</span><span class="format">XLSX</span></a></li>
+          <li><a href="classification_2027/external_review.csv"><span class="label">외부시험 문항별 선별표</span><span class="format">CSV</span></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="practice">
+        <h2 id="practice">인쇄용 연습 자료</h2>
+        <ul>
+          <li><a href="classification_2027/practice/practice_12.pdf"><span class="label">자연과학 12문항 문제지</span><span class="format">PDF</span></a></li>
+          <li><a href="classification_2027/practice/practice_12_key.pdf"><span class="label">자연과학 12문항 정답표</span><span class="format">PDF</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
